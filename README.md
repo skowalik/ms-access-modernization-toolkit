@@ -1,8 +1,33 @@
 # Microsoft Access Modernization Toolkit
 
-**A practical guide and toolkit for modernizing legacy Microsoft Access applications to .NET web applications.**
+**A practical guide and toolkit for modernizing legacy Microsoft Access applications to .NET web applications — powered by GitHub Copilot.**
 
 Built for State, Local, Education, and Department (SLED) government teams — and anyone maintaining Access databases — who need to migrate to modern, supportable, cloud-ready applications.
+
+> **The workflow:** Extract your Access schema → Feed it to GitHub Copilot as context → Copilot generates the .NET application → You review, test, and deploy.
+
+---
+
+## 🚀 How It Works (The Copilot-Powered Workflow)
+
+```
+ ┌─────────────┐    ┌────────────────┐    ┌─────────────────┐    ┌──────────────┐
+ │  1. EXTRACT  │    │ 2. ADD COPILOT │    │ 3. COPILOT      │    │ 4. REVIEW    │
+ │  schema from │───►│ instructions   │───►│ generates the   │───►│ + secure     │
+ │  Access DB   │    │ to your repo   │    │ .NET app        │    │ + test       │
+ │              │    │                │    │                 │    │ + deploy     │
+ │  PowerShell  │    │ .github/       │    │ Models,Services │    │              │
+ │  script      │    │ copilot-       │    │ DbContext,Pages │    │ You are the  │
+ │  (automated) │    │ instructions   │    │ Tests,Security  │    │ architect    │
+ └─────────────┘    └────────────────┘    └─────────────────┘    └──────────────┘
+```
+
+1. **Extract** — Run our PowerShell script to pull every table, query, form, and report from your `.accdb` file into a structured Markdown report
+2. **Configure** — Drop our Copilot instructions file into your repo so Copilot understands the security requirements, coding standards, and Access-to-.NET translation patterns
+3. **Generate** — Tell Copilot to read the schema report and build the application. It generates entity models, EF Core mappings, service classes, Blazor pages, and unit tests
+4. **Review** — You review the output, verify security controls, test against real data, and deploy
+
+📖 **Full Copilot workflow guide: [docs/copilot-workflow.md](docs/copilot-workflow.md)**
 
 ---
 
@@ -239,7 +264,7 @@ cd ms-access-modernization-toolkit
 
 This produces a `schema-report.md` with all tables, columns, queries, forms, reports, and VBA modules.
 
-### 2. Create Your .NET Project
+### 2. Set Up Your New Project with Copilot Instructions
 
 ```bash
 # Create a new Blazor Server app
@@ -250,11 +275,33 @@ cd MyApp
 dotnet add package Microsoft.EntityFrameworkCore.SqlServer
 dotnet add package MudBlazor
 dotnet add package Microsoft.AspNetCore.Authentication.Negotiate
+
+# Add the Copilot instructions file — this is the key step
+mkdir .github
+cp ../ms-access-modernization-toolkit/templates/copilot-instructions.md .github/copilot-instructions.md
+
+# Copy the schema report so Copilot can read it
+cp ../ms-access-modernization-toolkit/schema-report.md ./schema-report.md
 ```
 
-### 3. Follow the Step-by-Step Guide
+### 3. Let Copilot Build the Application
 
-📖 See [docs/step-by-step-guide.md](docs/step-by-step-guide.md) for a detailed walkthrough.
+Open GitHub Copilot (CLI, VS Code Chat, or Visual Studio Chat) and prompt:
+
+```
+I have a Microsoft Access database that I need to modernize to a .NET 10
+Blazor Server app. The Access schema report is in schema-report.md.
+Please read it and generate the full application: entity models, DbContext,
+service classes, Blazor pages with MudBlazor, unit tests, and security
+configuration including audit logging and authorization.
+```
+
+Copilot reads the schema report, understands the table structures and query SQL, and generates the complete application.
+
+### 4. Review, Secure, and Deploy
+
+📖 See [docs/copilot-workflow.md](docs/copilot-workflow.md) for the detailed Copilot workflow.
+📖 See [docs/security.md](docs/security.md) for the CJIS/HIPAA security checklist.
 
 ---
 
@@ -264,6 +311,7 @@ dotnet add package Microsoft.AspNetCore.Authentication.Negotiate
 ms-access-modernization-toolkit/
 ├── README.md                    # This file
 ├── docs/
+│   ├── copilot-workflow.md      # ⭐ How to use Copilot for the migration
 │   ├── what-is-access.md        # Deep dive for newcomers
 │   ├── step-by-step-guide.md    # Full migration walkthrough
 │   ├── security.md              # CJIS/HIPAA/FERPA security guide
@@ -273,7 +321,7 @@ ms-access-modernization-toolkit/
 ├── scripts/
 │   └── Extract-AccessSchema.ps1 # Schema extraction tool
 ├── templates/
-│   └── blazor-server/           # Starter template files
+│   └── copilot-instructions.md  # ⭐ Drop into .github/ in your project
 └── examples/
     └── court-order-tracker/     # Real-world example (FL DCF)
 ```
