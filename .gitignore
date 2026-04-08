@@ -1,0 +1,35 @@
+# Database files — NEVER commit these (may contain PII/PHI)
+*.accdb
+*.mdb
+*.laccdb
+*.ldb
+
+# Secrets and credentials
+*.pfx
+*.key
+*.pem
+appsettings.Production.json
+appsettings.*.local.json
+secrets.json
+
+# Build output
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+
+# IDE
+.vs/
+.idea/
+*.suo
+*.user
+*.swp
+*~
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Generated reports (user-specific)
+schema-report.md
